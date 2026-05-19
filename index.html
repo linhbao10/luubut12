@@ -56,6 +56,24 @@
             </div>
 
             <div id="playlist" class="playlist"></div>
+            
+            <!-- moved cake customization into control panel -->
+            <div class="cake-custom">
+                <h4>Tùy chỉnh bánh</h4>
+                <label>Color:
+                    <input type="color" id="cake-color" value="#ffffff">
+                </label>
+                <label>Message:
+                    <input type="text" id="cake-message" placeholder="Viết lời lên bánh...">
+                </label>
+                <label>Font size:
+                    <input type="range" id="cake-fontsize" min="14" max="48" value="22">
+                </label>
+                <div class="cake-custom-actions">
+                    <button id="apply-cake" class="ctrl">Áp dụng</button>
+                    <button id="reset-cake" class="ctrl">Đặt lại</button>
+                </div>
+            </div>
         </details>
     </div>
 
@@ -77,17 +95,17 @@
 
     <!-- Memory slider: simple carousel of memories -->
     <section class="memory-slider reveal">
+        <div class="slider">
+            <div class="slides">
+                <div class="slide"><img src="https://placehold.co/1600x900/ffd6e0/5c4d51?text=Memory+1" alt="Memory 1"></div>
+                <div class="slide"><img src="https://placehold.co/1600x900/ffecec/5c4d51?text=Memory+2" alt="Memory 2"></div>
+                <div class="slide"><img src="https://placehold.co/1600x900/fff0f3/5c4d51?text=Memory+3" alt="Memory 3"></div>
+            </div>
+            <button class="ctrl prev-slide" aria-label="Previous">◀</button>
+            <button class="ctrl next-slide" aria-label="Next">▶</button>
+        </div>
         <div class="container">
             <h3>Những khoảnh khắc</h3>
-            <div class="slider">
-                <div class="slides">
-                    <div class="slide"><img src="https://placehold.co/900x500/ffd6e0/5c4d51?text=Memory+1" alt="Memory 1"></div>
-                    <div class="slide"><img src="https://placehold.co/900x500/ffecec/5c4d51?text=Memory+2" alt="Memory 2"></div>
-                    <div class="slide"><img src="https://placehold.co/900x500/fff0f3/5c4d51?text=Memory+3" alt="Memory 3"></div>
-                </div>
-                <button class="ctrl prev-slide" aria-label="Previous">◀</button>
-                <button class="ctrl next-slide" aria-label="Next">▶</button>
-            </div>
         </div>
     </section>
 
@@ -100,6 +118,43 @@
             <div class="photo-frame"><img src="https://placehold.co/400x400/ffe5ec/text=Group" alt="Pic"></div>
         </div>
     </div>
+
+    <!-- Products section inspired by DonMolinico -->
+    <section class="products reveal">
+        <div class="container">
+            <h2 class="products-title">Sản phẩm kỷ niệm</h2>
+        </div>
+        <div class="product-grid">
+            <article class="product-card">
+                <img src="https://placehold.co/1200x1200/fff0f3/6b2b3a?text=Product+1" alt="Product 1">
+                <div class="product-meta">
+                    <h3>Chiếc bánh kỷ niệm</h3>
+                    <p class="muted">From memories collection</p>
+                </div>
+            </article>
+            <article class="product-card">
+                <img src="https://placehold.co/1200x1200/fff4f6/6b2b3a?text=Product+2" alt="Product 2">
+                <div class="product-meta">
+                    <h3>Album nhỏ</h3>
+                    <p class="muted">For friends</p>
+                </div>
+            </article>
+            <article class="product-card">
+                <img src="https://placehold.co/1200x1200/fff8fb/6b2b3a?text=Product+3" alt="Product 3">
+                <div class="product-meta">
+                    <h3>Ảnh kỷ niệm</h3>
+                    <p class="muted">Limited edition</p>
+                </div>
+            </article>
+            <article class="product-card">
+                <img src="https://placehold.co/1200x1200/fff0f1/6b2b3a?text=Product+4" alt="Product 4">
+                <div class="product-meta">
+                    <h3>Thiệp lưu bút</h3>
+                    <p class="muted">Handwritten style</p>
+                </div>
+            </article>
+        </div>
+    </section>
 
     <div class="envelope-section">
         <div>
@@ -141,23 +196,7 @@
         </div>
     </div>
 
-    <!-- Cake customization panel -->
-    <aside class="cake-custom">
-        <h4>Tùy chỉnh bánh</h4>
-        <label>Color:
-            <input type="color" id="cake-color" value="#ffffff">
-        </label>
-        <label>Message:
-            <input type="text" id="cake-message" placeholder="Viết lời lên bánh...">
-        </label>
-        <label>Font size:
-            <input type="range" id="cake-fontsize" min="14" max="48" value="22">
-        </label>
-        <div class="cake-custom-actions">
-            <button id="apply-cake" class="ctrl">Áp dụng</button>
-            <button id="reset-cake" class="ctrl">Đặt lại</button>
-        </div>
-    </aside>
+    
 
     <script src="script.js"></script>
     <footer class="site-footer">
