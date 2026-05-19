@@ -261,6 +261,70 @@ audioUpload.addEventListener('change', (e) => {
 // initialize
 loadState();
 
+// Cake customization logic
+const cakeColorInput = document.getElementById('cake-color');
+const cakeMessageInput = document.getElementById('cake-message');
+const cakeFontSize = document.getElementById('cake-fontsize');
+const applyCakeBtn = document.getElementById('apply-cake');
+const resetCakeBtn = document.getElementById('reset-cake');
+
+function applyCakeCustomization() {
+    const cake = document.querySelector('.cake-base');
+    if (!cake) return;
+    const color = cakeColorInput.value;
+    const message = cakeMessageInput.value;
+    const size = cakeFontSize.value;
+    // apply overlay color as a semi-transparent layer
+    cake.style.boxShadow = `0 18px 40px rgba(78,45,57,0.08), inset 0 0 0 1000px ${hexToRgba(color,0.06)}`;
+    let msgEl = document.querySelector('.cake-message');
+    if (!msgEl) { msgEl = document.createElement('div'); msgEl.className = 'cake-message'; cake.appendChild(msgEl); }
+    msgEl.textContent = message;
+    msgEl.style.fontSize = `${size}px`;
+    // persist
+    try {
+        const saved = JSON.parse(localStorage.getItem('luminary_state')||'{}');
+        saved.cakeCustomization = { color, message, size };
+        localStorage.setItem('luminary_state', JSON.stringify(saved));
+    } catch (e) {}
+}
+
+function resetCakeCustomization() {
+    const cake = document.querySelector('.cake-base');
+    if (!cake) return;
+    cake.style.boxShadow = '';
+    const msgEl = document.querySelector('.cake-message');
+    if (msgEl) msgEl.remove();
+    try {
+        const saved = JSON.parse(localStorage.getItem('luminary_state')||'{}');
+        if (saved.cakeCustomization) delete saved.cakeCustomization;
+        localStorage.setItem('luminary_state', JSON.stringify(saved));
+    } catch (e) {}
+}
+
+function hexToRgba(hex, alpha) {
+    const h = hex.replace('#','');
+    const bigint = parseInt(h, 16);
+    const r = (bigint >> 16) & 255;
+    const g = (bigint >> 8) & 255;
+    const b = bigint & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+applyCakeBtn?.addEventListener('click', applyCakeCustomization);
+resetCakeBtn?.addEventListener('click', () => { resetCakeCustomization(); alert('Cake reset to default.'); });
+
+// restore cake customization if present
+try {
+    const saved = JSON.parse(localStorage.getItem('luminary_state')||'{}');
+    if (saved.cakeCustomization) {
+        const c = saved.cakeCustomization;
+        if (cakeColorInput) cakeColorInput.value = c.color || '#ffffff';
+        if (cakeMessageInput) cakeMessageInput.value = c.message || '';
+        if (cakeFontSize) cakeFontSize.value = c.size || 22;
+        applyCakeCustomization();
+    }
+} catch (e) {}
+
 // Reveal on scroll (IntersectionObserver)
 const revealElements = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {

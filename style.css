@@ -87,6 +87,16 @@ body {
 .dropped-item { position:absolute; pointer-events:none; transform:translate(-50%,-50%); }
 .dropped-item img { width:48px; height:48px; object-fit:contain; }
 
+/* cake message overlay */
+.cake-message { position:absolute; top:34%; left:50%; transform:translate(-50%,-50%); color:#5a2b34; font-family:'Patrick Hand', cursive; font-size:22px; pointer-events:none; text-align:center; padding:4px 8px; }
+
+/* cake customization panel */
+.cake-custom { position: fixed; left: 20px; bottom: 20px; width: 280px; background: rgba(255,255,255,0.96); border-radius:12px; box-shadow: var(--card-shadow); padding:12px; z-index: 1000; }
+.cake-custom h4 { margin:0 0 8px 0; font-family: 'Playfair Display', serif; }
+.cake-custom label { display:block; margin-bottom:8px; font-size:0.95rem; color:var(--muted); }
+.cake-custom input[type="text"] { width:100%; padding:8px; border-radius:8px; border:1px solid #eee; }
+.cake-custom-actions { display:flex; gap:8px; justify-content:flex-end; }
+
 /* utilities */
 .handwritten { font-family: 'Patrick Hand', cursive; }
 
