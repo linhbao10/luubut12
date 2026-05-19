@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Luminary Memories - Lưu Bút Của Chúng Ta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Montserrat:wght@300;600&family=Patrick+Hand&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Site header -->
+    <header class="site-header">
+        <div class="container">
+            <div class="brand">
+                <h1>Lưu Bút Của Chúng Ta</h1>
+                <p class="tag">Những kỷ niệm, một trang một lần</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background music (controlled via custom UI) -->
+    <audio id="bg-music" preload="none">
+        <source src="music/background.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Control panel: upload background / cake images and music playlist -->
+    <div class="control-panel" aria-hidden="false">
+        <details open>
+            <summary>Media & Music controls</summary>
+            <div class="controls-row">
+                <label class="file-btn">
+                    Upload page background
+                    <input id="background-upload" type="file" accept="image/*">
+                </label>
+
+                <label class="file-btn">
+                    Upload cake image
+                    <input id="cake-upload" type="file" accept="image/*">
+                </label>
+
+                <button id="reset-background" class="file-btn" title="Reset to project background">Reset background</button>
+
+                <label class="file-btn">
+                    Add audio tracks
+                    <input id="audio-upload" type="file" accept="audio/*" multiple>
+                </label>
+            </div>
+
+            <div class="music-controls">
+                <button id="prev-track" class="ctrl">⏮️</button>
+                <button id="play-pause" class="ctrl">▶️</button>
+                <button id="next-track" class="ctrl">⏭️</button>
+                <span id="current-track">No track loaded</span>
+            </div>
+
+            <div id="playlist" class="playlist"></div>
+        </details>
+    </div>
+
+    <div id="start-screen">
+        <h1>Sẵn sàng mở lại những kỷ niệm?</h1>
+        <button class="btn-cute" onclick="startExperience()">Mở Lưu Bút 💌</button>
+    </div>
+
+    <!-- Hero (inspired by provided sites) -->
+    <section class="hero reveal">
+        <div class="container">
+            <h2 class="hero-title">Lưu Bút của Chúng Ta</h2>
+            <p class="hero-sub">Kỷ niệm, lời nhắn và những khoảnh khắc — lưu giữ theo cách đẹp nhất.</p>
+            <div class="hero-cta">
+                <button class="btn-cute" onclick="startExperience()">Mở Lưu Bút 💌</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory slider: simple carousel of memories -->
+    <section class="memory-slider reveal">
+        <div class="container">
+            <h3>Những khoảnh khắc</h3>
+            <div class="slider">
+                <div class="slides">
+                    <div class="slide"><img src="https://placehold.co/900x500/ffd6e0/5c4d51?text=Memory+1" alt="Memory 1"></div>
+                    <div class="slide"><img src="https://placehold.co/900x500/ffecec/5c4d51?text=Memory+2" alt="Memory 2"></div>
+                    <div class="slide"><img src="https://placehold.co/900x500/fff0f3/5c4d51?text=Memory+3" alt="Memory 3"></div>
+                </div>
+                <button class="ctrl prev-slide" aria-label="Previous">◀</button>
+                <button class="ctrl next-slide" aria-label="Next">▶</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="gallery-container">
+        <h1>✨ Những Khung Hình Kỷ Niệm ✨</h1>
+        <div class="photo-grid">
+            <div class="photo-frame"><img src="https://placehold.co/400x400/ffb3c6/white?text=Friend+1" alt="Pic"></div>
+            <div class="photo-frame"><img src="https://placehold.co/400x400/ffcad4/white?text=Friend+2" alt="Pic"></div>
+            <div class="photo-frame"><img src="https://placehold.co/400x400/f4acb7/white?text=Friend+3" alt="Pic"></div>
+            <div class="photo-frame"><img src="https://placehold.co/400x400/ffe5ec/text=Group" alt="Pic"></div>
+        </div>
+    </div>
+
+    <div class="envelope-section">
+        <div>
+            <h2>Gửi lời nhắn cho tương lai...</h2>
+            <div class="envelope" onclick="openModal()">
+                <h3 style="z-index: 3; color: white;">Click me!</h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="message-modal">
+        <h2>Viết lưu bút ✍️</h2>
+        <textarea placeholder="Cậu muốn nói điều gì..."></textarea>
+        <button class="btn-cute close-btn" onclick="closeModal()">Gửi & Đóng</button>
+    </div>
+
+    <h2>Trang trí chiếc bánh chung của chúng ta 🎂</h2>
+    <div class="cake-decorator">
+        <div class="cabinet">
+            <div class="draggable-item" draggable="true" id="item1" aria-label="strawberry">
+                <img class="topping" src="images/strawberry.png" alt="strawberry" onerror="this.style.display='none'">
+                <span class="emoji">🍓</span>
+            </div>
+            <div class="draggable-item" draggable="true" id="item2" aria-label="cherry">
+                <img class="topping" src="images/cherry.png" alt="cherry" onerror="this.style.display='none'">
+                <span class="emoji">🍒</span>
+            </div>
+            <div class="draggable-item" draggable="true" id="item3" aria-label="candle">
+                <img class="topping" src="images/candle.png" alt="candle" onerror="this.style.display='none'">
+                <span class="emoji">🕯️</span>
+            </div>
+            <div class="draggable-item" draggable="true" id="item4" aria-label="chocolate">
+                <img class="topping" src="images/chocolate.png" alt="chocolate" onerror="this.style.display='none'">
+                <span class="emoji">🍫</span>
+            </div>
+        </div>
+        <div class="cake-zone" id="drop-zone">
+            <div class="cake-base"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <footer class="site-footer">
+        <div class="container">
+            <small>Made with ❤️ — Lưu Bút demo • Replace images and audio with your own files</small>
+        </div>
+    </footer>
+</body>
+</html>
