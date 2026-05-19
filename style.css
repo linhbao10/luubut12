@@ -107,6 +107,12 @@ body {
 .hero-title { font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-size:3rem; margin:0 0 10px 0; color:#5a2b34; letter-spacing:0.4px; }
 .hero-sub { font-size:1.05rem; color: #735257; margin-bottom: 18px; }
 
+/* subtle underline animation */
+.hero-title { position: relative; display: inline-block; }
+.hero-title::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; background: linear-gradient(90deg,#ffb3c6,#ffdfe6); transform: scaleX(0); transform-origin: left; transition: transform 420ms cubic-bezier(.2,.9,.3,1); }
+.hero.is-visible .hero-title::after { transform: scaleX(1); }
+.hero-title { letter-spacing: 0.6px; }
+
 /* Reveal animations (appear/slide inspired by Lumen Artspace) */
 .reveal { opacity:0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.9,.3,1); }
 .reveal.is-visible { opacity:1; transform: none; }
